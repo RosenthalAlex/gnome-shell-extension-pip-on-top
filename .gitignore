@@ -1,2 +1,4 @@
 locale/
 po/
+*.shell-extension.zip
+schemas/gschemas.compiled

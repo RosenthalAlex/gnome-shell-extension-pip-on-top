@@ -1,5 +1,11 @@
-UUID="pip-on-top@rafostar.github.com"
-ZIPFILES="extension.js prefs.js metadata.json schemas locale COPYING"
+#!/bin/sh
+# Build an installable zip using gnome-extensions pack (no 'zip' dependency).
+set -e
+cd "$(dirname "$0")"
 
-glib-compile-schemas ./schemas/
-zip -qr "$UUID.zip" $ZIPFILES
+EXTRA=""
+[ -f COPYING ] && EXTRA="$EXTRA --extra-source=COPYING"
+[ -d locale ] && EXTRA="$EXTRA --extra-source=locale"
+
+gnome-extensions pack --force --schema=schemas/org.gnome.shell.extensions.pip-on-top.gschema.xml $EXTRA .
+echo "Built: $(ls ./*.shell-extension.zip)"

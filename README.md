@@ -8,7 +8,7 @@ Run below in terminal one by one:
 ```sh
 mkdir -p ~/.local/share/gnome-shell/extensions
 cd ~/.local/share/gnome-shell/extensions
-git clone "https://github.com/Rafostar/gnome-shell-extension-pip-on-top.git" "pip-on-top@rafostar.github.com"
+git clone "https://github.com/RosenthalAlex/gnome-shell-extension-pip-on-top.git" "pip-on-top@rafostar.github.com"
 cd pip-on-top@rafostar.github.com
 glib-compile-schemas ./schemas/
 ```
@@ -19,3 +19,6 @@ chmod +x translate.sh
 ```
 
 After all is done: logout, login back (or reboot) and enable newly installed extension. Enjoy!
+
+## Fork notes (GNOME 50/51)
+This fork tracks windows globally via `display::window-created` (instead of per-workspace signals) and keeps per-window state in a `Map`, which works reliably on GNOME Shell 51. Build an installable zip with `./bundle.sh` (uses `gnome-extensions pack`, no `zip` needed), then `gnome-extensions install --force *.shell-extension.zip`.
